@@ -2,7 +2,8 @@
   "name": "procurement",
   "private": true,
   "scripts": {
-    "build": "ng build"
+    "build": "ng build",
+    "start": "ng serve --host 127.0.0.1 --port 4200 --proxy-config proxy.conf.json"
   },
   "dependencies": {
     "@angular/core": "^21.2.0",

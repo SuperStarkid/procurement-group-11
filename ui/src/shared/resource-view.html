@@ -1,0 +1,33 @@
+﻿<p *ngIf="page.busy">Loading…</p><div class="alert alert-danger" *ngIf="page.error">{{page.error}}</div>
+<div class="alert alert-success" *ngIf="page.notice">{{page.notice}}</div>
+<ng-container *ngIf="page.mod">
+<div class="line"><h1>{{page.mod.name}}{{page.record?'':'s'}}</h1><button class="btn btn-primary" [disabled]="page.busy" (click)="page.record?page.close():page.start()">{{page.record?'Back to list':'+ New '+page.mod.name.toLowerCase()}}</button></div>
+<section *ngIf="!page.record">
+<ng-container *ngIf="page.index===3">Compare suppliers by requisition and sort by quoted amount or delivery days.
+<select class="form-select mt-2" [(ngModel)]="page.filter"><option [ngValue]="0">All requisitions</option><option *ngFor="let x of page.data[2]" [ngValue]="x.id">{{x.requestNumber}}</option></select></ng-container>
+<desk-table [rows]="page.rows" [fields]="page.mod.fields" [display]="page.display" (pick)="page.view($event)"/>
+</section>
+<section *ngIf="page.record">
+<form #form="ngForm" (ngSubmit)="page.editing && form.valid && page.save()">
+<div class="row g-4 mb-4"><div class="col-md-6" *ngFor="let f of page.mod.fields">
+<label [for]="f">{{page.label(f)}}</label>
+<div *ngIf="!page.editing">{{page.display(page.record,f)||'—'}}</div>
+<ng-container *ngIf="page.editing">
+<ng-container *ngIf="page.refs[f]!=null || f==='status';else inputField">
+<select [id]="f" class="form-select" [name]="f" [(ngModel)]="page.record[f]" required #sel="ngModel">
+<option *ngFor="let x of (f==='status'?page.mod.states:page.data[page.refs[f]])" [ngValue]="x.id||x">{{x.id?page.displayRef(x,f):x}}</option></select>
+<small class="text-danger" *ngIf="sel.invalid">Select {{page.label(f)}}</small></ng-container>
+<ng-template #inputField>
+<input class="form-control" [id]="f" [type]="page.type(f)" [name]="f" [(ngModel)]="page.record[f]" #val="ngModel"
+[required]="!['description','remarks'].includes(f)" maxlength="150"
+[email]="f==='email'" [pattern]="page.pattern(f)" [min]="page.dateFloor(f)||page.minimum(f)" [step]="page.step(f)">
+<small class="text-danger" *ngIf="page.early(f)">Choose {{page.dateFloor(f)}} or later.</small>
+<small class="text-danger" *ngIf="val.invalid && val.touched">Enter a valid {{page.label(f)}}{{page.type(f)==='number'?' (positive, page.step '+page.step(f)+')':''}}.</small>
+</ng-template></ng-container></div></div>
+<button *ngIf="page.editing" class="btn btn-primary" [disabled]="page.busy||form.invalid||page.invalidDates">Save</button>
+</form>
+<ng-container *ngIf="!page.editing">
+<button class="btn btn-primary" (click)="page.start(page.record)">Edit</button>
+<button *ngIf="['Test','Draft'].includes(page.record.status)" class="btn text-danger" (click)="page.confirm=true">Delete</button>
+<confirm-delete *ngIf="page.confirm" (answer)="page.remove($event)"/></ng-container>
+</section></ng-container>
