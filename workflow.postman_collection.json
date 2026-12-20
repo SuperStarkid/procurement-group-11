@@ -1,0 +1,486 @@
+{
+  "info": {
+    "name": "Foundry workflow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "{{origin}}/api"
+    },
+    {
+      "key": "origin",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Supplier",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/suppliers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplierCode\": \"SUP-104\",\n  \"companyName\": \"Atlas Metals\",\n  \"contactPerson\": \"Sales desk\",\n  \"email\": \"sales@example.org\",\n  \"phone\": \"5551234567\",\n  \"address\": \"12 Mill Road\",\n  \"city\": \"Pune\",\n  \"status\": \"Active\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Create Supplier\",()=>{pm.response.to.have.status(201);pm.collectionVariables.set(\"v0\",pm.response.json().id)})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List suppliers",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/suppliers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List suppliers\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().map(x=>x.id)).to.include(+pm.collectionVariables.get(\"v0\"))})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"ST-08\",\n  \"productName\": \"Steel sheet\",\n  \"description\": \"8 mm\",\n  \"unit\": \"sheet\",\n  \"standardPrice\": 1250,\n  \"status\": \"Active\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Create Product\",()=>{pm.response.to.have.status(201);pm.collectionVariables.set(\"v1\",pm.response.json().id)})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List products\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().map(x=>x.id)).to.include(+pm.collectionVariables.get(\"v1\"))})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Requisition",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/requisitions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestNumber\": \"PR-301\",\n  \"productId\": {{v1}},\n  \"quantity\": 20,\n  \"estimatedPrice\": 1250,\n  \"requestDate\": \"2026-12-10\",\n  \"department\": \"Fabrication\",\n  \"requestedBy\": \"Shift lead\",\n  \"requiredDate\": \"2027-01-12\",\n  \"remarks\": \"Line 2\",\n  \"status\": \"Approved\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Create Requisition\",()=>{pm.response.to.have.status(201);pm.collectionVariables.set(\"v2\",pm.response.json().id)})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List requisitions",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requisitions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List requisitions\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().map(x=>x.id)).to.include(+pm.collectionVariables.get(\"v2\"))})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Quotation",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/quotations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quotationNumber\": \"QT-460\",\n  \"requisitionId\": {{v2}},\n  \"supplierId\": {{v0}},\n  \"quotationDate\": \"2026-12-12\",\n  \"validityDate\": \"2027-01-01\",\n  \"quotedAmount\": 24000,\n  \"deliveryDays\": 10,\n  \"status\": \"Pending\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Create Quotation\",()=>{pm.response.to.have.status(201);pm.collectionVariables.set(\"v3\",pm.response.json().id)})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List quotations",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/quotations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List quotations\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().map(x=>x.id)).to.include(+pm.collectionVariables.get(\"v3\"))})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create PurchaseOrder",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/purchase-orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"poNumber\": \"PO-920\",\n  \"requisitionId\": {{v2}},\n  \"supplierId\": {{v0}},\n  \"quantity\": 12,\n  \"orderDate\": \"2026-12-14\",\n  \"expectedDeliveryDate\": \"2026-12-24\",\n  \"totalAmount\": 14400,\n  \"status\": \"Open\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Create PurchaseOrder\",()=>{pm.response.to.have.status(201);pm.collectionVariables.set(\"v4\",pm.response.json().id)})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List purchase-orders",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/purchase-orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List purchase-orders\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().map(x=>x.id)).to.include(+pm.collectionVariables.get(\"v4\"))})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicate supplier",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/suppliers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplierCode\": \"SUP-104\",\n  \"companyName\": \"Atlas Metals\",\n  \"contactPerson\": \"Sales desk\",\n  \"email\": \"sales@example.org\",\n  \"phone\": \"5551234567\",\n  \"address\": \"12 Mill Road\",\n  \"city\": \"Pune\",\n  \"status\": \"Active\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Duplicate supplier\",()=>{pm.response.to.have.status(409);})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject negative amount",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/quotations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quotationNumber\": \"BAD\",\n  \"requisitionId\": {{v2}},\n  \"supplierId\": {{v0}},\n  \"quotationDate\": \"2026-12-12\",\n  \"validityDate\": \"2027-01-01\",\n  \"quotedAmount\": -1,\n  \"deliveryDays\": 10,\n  \"status\": \"Pending\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Reject negative amount\",()=>{pm.response.to.have.status(400);})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Protect supplier",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/suppliers/{{v0}}?version=0",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Protect supplier\",()=>{pm.response.to.have.status(400);pm.expect(pm.response.json().message).to.include(\"referenced\")})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ship",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/purchase-orders/{{v4}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": 0,\n  \"poNumber\": \"PO-920\",\n  \"requisitionId\": {{v2}},\n  \"supplierId\": {{v0}},\n  \"quantity\": 12,\n  \"orderDate\": \"2026-12-14\",\n  \"expectedDeliveryDate\": \"2027-01-02\",\n  \"totalAmount\": 14400,\n  \"status\": \"Shipped\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ship\",()=>{pm.response.to.have.status(200);})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read shipment",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/purchase-orders/{{v4}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read shipment\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json()).to.include({status:\"Shipped\",expectedDeliveryDate:\"2027-01-02\"})})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test product",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"TEMP\",\n  \"productName\": \"Steel sheet\",\n  \"description\": \"8 mm\",\n  \"unit\": \"sheet\",\n  \"standardPrice\": 1250,\n  \"status\": \"Test\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Test product\",()=>{pm.response.to.have.status(201);pm.collectionVariables.set(\"temp\",pm.response.json().id)})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete test",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/products/{{temp}}?version=0",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Delete test\",()=>{pm.response.to.have.status(204);})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify deletion",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/products/{{temp}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify deletion\",()=>{pm.response.to.have.status(404);})"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
