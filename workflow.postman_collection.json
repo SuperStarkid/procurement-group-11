@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Foundry workflow",
+    "name": "Group 11 - Procurement workflow",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -477,6 +477,81 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"Verify deletion\",()=>{pm.response.to.have.status(404);})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Negative product price",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"PPE-NEG\",\n  \"productName\": \"Steel sheet\",\n  \"description\": \"8 mm\",\n  \"unit\": \"sheet\",\n  \"standardPrice\": -500,\n  \"status\": \"Active\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Negative product price',()=>{pm.response.to.have.status(400);pm.expect(pm.response.json().message).to.include('standardPrice')})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deactivate supplier",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/suppliers/{{v0}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplierCode\": \"SUP-104\",\n  \"companyName\": \"Atlas Metals\",\n  \"contactPerson\": \"Sales desk\",\n  \"email\": \"sales@example.org\",\n  \"phone\": \"5551234567\",\n  \"address\": \"12 Mill Road\",\n  \"city\": \"Pune\",\n  \"status\": \"Inactive\",\n  \"version\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Deactivate supplier',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().status).to.eql('Inactive')})"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read inactive supplier",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/suppliers/{{v0}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Read inactive supplier',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().status).to.eql('Inactive')})"
             ]
           }
         }

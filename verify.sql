@@ -1,7 +1,15 @@
--- Select your migrated schema before running this file.
-
--- List the procurement tables
+-- Select the migrated schema first.
 SHOW TABLES;
+DESCRIBE suppliers;
+SELECT * FROM suppliers ORDER BY id;
+DESCRIBE products;
+SELECT * FROM products ORDER BY id;
+DESCRIBE requisitions;
+SELECT * FROM requisitions ORDER BY id;
+DESCRIBE quotations;
+SELECT * FROM quotations ORDER BY id;
+DESCRIBE purchase_orders;
+SELECT * FROM purchase_orders ORDER BY id;
 
 -- Inspect foreign key relationships
 SELECT table_name, column_name,
