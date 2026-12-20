@@ -11,7 +11,7 @@
 
 ## Before handing in
 
-- Replace the repository placeholder with a URL accessible to the evaluator if using a link. The source ZIP is an alternative where accepted.
+- Confirm the evaluator can access the private repository linked on page 10. The source ZIP is an alternative where accepted.
 - Check the design choices in docs/design.md with the instructor.
 - Use docs/capture.md to collect any required native Postman and Workbench images. Never describe the recorded text output as a desktop screenshot.
 - Confirm all register numbers, especially the three expanded from suffixes. The report omits personal credentials. Keep source private unless authorized.

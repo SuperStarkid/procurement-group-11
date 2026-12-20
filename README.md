@@ -2,6 +2,8 @@
 
 Group 11 · BMS College of Engineering · Java Full Stack
 
+[GitHub repository](https://github.com/SuperStarkid/procurement-group-11) · Private access required
+
 ## Scope
 
 This manufacturing demo replaces disconnected supplier spreadsheets and email approvals with a shared record of demand, competing prices, orders and expected deliveries. Requesters enter one product per requisition. Procurement staff compare quotations and place orders. Managers review open work and administrators maintain master data. All users have the same controls. Approval is a requisition status. Inventory accounting, payments and external ERP integration are outside scope.
@@ -119,9 +121,9 @@ Use the local versions available to your installation if a pinned package is una
 
 See docs/capture.md for the exact Postman requests, SQL and screenshot steps. See docs/section-8.md for the report text and docs/section-10.md for the evidence map.
 
-## Publish a private source repository
+## Reproduce the publication from a source archive
 
-Use an empty repository and your own Git author settings. Check the staged list before committing. Publish source only. Never add personal reports, local settings, test databases or passwords. The commands below start from the extracted project root. They also work in the prepared repository by skipping initialization and committing only if changes exist. GitHub CLI needs access to your account.
+The Group 11 repository already exists. Only use the following example for a new copy under a different name or account. Use an empty repository and your own Git author settings. Check the staged list before committing. Publish source only. Never add personal reports, local settings, test databases or passwords. The commands below start from the extracted project root. They also work in the prepared repository by skipping initialization and committing only if changes exist. GitHub CLI needs access to your account.
 
 ~~~powershell
 if (-not (Test-Path .git)) { git init -b main }
