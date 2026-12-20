@@ -1,0 +1,3 @@
+# Section 6 - Back-end Server
+
+The Angular client sends JSON to a real Spring Boot 3.5 REST API. Each resource controller delegates to the Workflow service, which checks business rules and uses Spring Data JPA repositories to read and write MySQL 8.4 InnoDB tables. Flyway applies the schema migrations. No JSON Server or mock data service is used. In TC22, the browser test read PO-501, restarted the Spring Boot process while retaining the same MySQL instance, and read the order again. The two parsed JSON responses matched, including status Delivered, quantity 50, total 23500, delivery date 2027-01-01 and version 2. Both records are preserved in the evidence folder.

@@ -1,0 +1,38 @@
+erDiagram
+    products ||--o{ requisitions : requested
+    suppliers ||--o{ quotations : submits
+    requisitions ||--o{ quotations : receives
+    suppliers ||--o{ purchase_orders : fulfills
+    requisitions ||--o{ purchase_orders : authorizes
+    suppliers {
+        bigint id PK
+        varchar supplier_code UK
+        varchar status
+    }
+    products {
+        bigint id PK
+        varchar sku UK
+        decimal standard_price
+    }
+    requisitions {
+        bigint id PK
+        varchar request_number UK
+        bigint product_id FK
+        int quantity
+    }
+    quotations {
+        bigint id PK
+        varchar quotation_number UK
+        bigint supplier_id FK
+        bigint requisition_id FK
+        decimal quoted_amount
+    }
+    purchase_orders {
+        bigint id PK
+        varchar po_number UK
+        bigint supplier_id FK
+        bigint requisition_id FK
+        int quantity
+        date expected_delivery_date
+        decimal total_amount
+    }
