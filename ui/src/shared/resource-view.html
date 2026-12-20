@@ -22,11 +22,12 @@
 [required]="!['description','remarks'].includes(f)" maxlength="150"
 [email]="f==='email'" [pattern]="page.pattern(f)" [min]="page.dateFloor(f)||page.minimum(f)" [step]="page.step(f)">
 <small class="text-danger" *ngIf="page.early(f)">Choose {{page.dateFloor(f)}} or later.</small>
-<small class="text-danger" *ngIf="val.invalid && val.touched">Enter a valid {{page.label(f)}}{{page.type(f)==='number'?' (positive, page.step '+page.step(f)+')':''}}.</small>
+<small class="text-danger" *ngIf="val.invalid && val.touched">Enter a valid {{page.label(f)}}{{page.type(f)==='number'?' (positive, step '+page.step(f)+')':''}}.</small>
 </ng-template></ng-container></div></div>
 <button *ngIf="page.editing" class="btn btn-primary" [disabled]="page.busy||form.invalid||page.invalidDates">Save</button>
 </form>
 <ng-container *ngIf="!page.editing">
+<button *ngIf="page.index===0 && page.record.status==='Active'" class="btn btn-outline-secondary me-2" [disabled]="page.busy" (click)="page.deactivate()">Deactivate</button>
 <button class="btn btn-primary" (click)="page.start(page.record)">Edit</button>
 <button *ngIf="['Test','Draft'].includes(page.record.status)" class="btn text-danger" (click)="page.confirm=true">Delete</button>
 <confirm-delete *ngIf="page.confirm" (answer)="page.remove($event)"/></ng-container>

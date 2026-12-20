@@ -62,6 +62,15 @@ export abstract class PageState {
  start(r?:Item){this.error=this.notice='';this.confirm=false;this.editing=true;this.record=r?{...r}:{status:this.mod.states[0]};if(!r&&this.filter)this.record['requisitionId']=this.filter}
  close(){this.record=null;this.confirm=this.editing=false;this.error=this.notice=''}
  view(r:Item){this.close();this.busy=true;this.api.read(r.id).subscribe({next:x=>{this.record=x;this.busy=false},error:this.fail})}
+ deactivate(){
+  if(this.index!==0 || this.record?.status!=='Active' || this.busy)return;
+  this.busy=true;
+  this.error=this.notice='';
+  this.api.update({...this.record,status:'Inactive'}).subscribe({
+   next:row=>{this.record=row;this.notice='Supplier deactivated';this.load()},
+   error:this.fail
+  });
+ }
  save(){
   if(this.invalidDates)return;
   this.error='';this.busy=true;const r=this.record;

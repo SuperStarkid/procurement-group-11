@@ -1,6 +1,5 @@
 package desk.service;
 
-import org.springframework.web.bind.annotation.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,7 +8,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import desk.entity.*;
 import desk.repository.*;
-import desk.dto.*;
 import java.util.List;
 import java.util.Set;
 import java.util.Objects;
@@ -38,6 +36,13 @@ public class Workflow {
  public <T extends Row> void delete(JpaRepository<T,Long> repo,Long id,long version){
   T row=get(repo,id);
   checkVersion(row,version);
+  if(row instanceof Product)
+   require(requests.findAll().stream().noneMatch(r->id.equals(r.productId)),
+     "Product is referenced by a requisition. Deactivate it instead.");
+  if(row instanceof Requisition)
+   require(quotes.findAll().stream().noneMatch(q->id.equals(q.requisitionId))
+     && orders.findAll().stream().noneMatch(o->id.equals(o.requisitionId)),
+     "Requisition is referenced by a quotation or order. Finish outstanding orders and close it instead.");
   if(row instanceof Supplier) require(quotes.findAll().stream().noneMatch(q->id.equals(q.supplierId))
     && orders.findAll().stream().noneMatch(o->id.equals(o.supplierId)),"Supplier is referenced by a quotation or order. Deactivate it instead.");
   require(Set.of("Draft","Test").contains(row.status),"Only drafts and test records can be deleted");
