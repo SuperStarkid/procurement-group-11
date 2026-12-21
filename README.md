@@ -2,7 +2,7 @@
 
 Group 11 · BMS College of Engineering · Java Full Stack
 
-[GitHub repository](https://github.com/SuperStarkid/procurement-group-11) · Private access required
+[GitHub repository](https://github.com/SuperStarkid/procurement-group-11) · Public source
 
 ## Scope
 

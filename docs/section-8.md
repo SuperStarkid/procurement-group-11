@@ -6,4 +6,4 @@
 
 The source package contains the Spring Boot project with pom.xml, the Angular client under ui/ with package.json and its dependency lockfile, Flyway migrations, sample.sql, verify.sql, the Postman workflow collection, and repeatable test instructions. README.md covers database configuration, startup, ports and the REST contract. Database credentials are supplied through environment variables.
 
-The submission ZIP is the alternative source delivery method where attachments are accepted. The repository is private. The evaluator must have access to open the link. Do not publish real database credentials, private student records or local environment files.
+The submission ZIP is the alternative source delivery method where attachments are accepted. The public source can be viewed without signing in. Do not publish real database credentials, private student records or local environment files.
