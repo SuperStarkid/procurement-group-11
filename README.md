@@ -2,6 +2,8 @@
 
 Group 11 · BMS College of Engineering · Java Full Stack
 
+Submission date: 23-12-2026
+
 [GitHub repository](https://github.com/SuperStarkid/procurement-group-11) · Public source
 
 ## Scope
